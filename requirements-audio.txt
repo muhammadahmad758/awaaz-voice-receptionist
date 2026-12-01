@@ -1,0 +1,10 @@
+# Optional Phase 1 audio dependencies.
+#
+#   faster-whisper  speech-to-text for customer voice notes (local, free)
+#   edge-tts        text-to-speech for Awaaz's voice replies (free)
+#
+# Both are imported lazily by awaaz/transcribe.py and awaaz/speak.py:
+# without them the bot still works fully in text mode, and voice
+# features degrade gracefully (a polite text fallback).
+faster-whisper
+edge-tts

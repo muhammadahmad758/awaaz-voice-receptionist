@@ -14,7 +14,37 @@ Awaaz answers instantly, in the customer's own language:
 
 ## Status
 
-🚧 **Phase 1 — in active development.** The intent engine for English / Roman Urdu / Urdu-script messages is built and tested. The transcription risk test (the project's #1 technical risk: Whisper on code-switched Urdu+English speech) is the current step. Full spec: [docs/SPEC.md](docs/SPEC.md).
+✅ **Phase 1 — built.** The full voice-booking loop is working code, covered by automated tests with the Meta API, transcriber and speech synthesis all faked:
+
+- **Webhook server** (`app.py`) — Meta signature verification on every POST (fails closed), health + verification endpoints.
+- **Conversation engine** (`awaaz/flow.py`) — intent-first routing (price, timings, cancel, human handoff, reschedule) over a service → slot → name → phone booking dialogue, persisted in SQLite with 30-minute session expiry. Replies mirror the customer's language: Urdu script in → Urdu script out.
+- **Voice pipeline** (`awaaz/transcribe.py`, `awaaz/speak.py`) — faster-whisper transcription and edge-tts voice replies, both lazily imported and fully optional: without them the bot runs text-only, and a failed transcription or voice reply degrades to a polite text message, never a lost booking.
+- **Demo business** (`business.json`) — a fictional "Demo Salon"; every name, service, price, hour and slot the bot can state comes from this file.
+
+Still open in Phase 1: the transcription risk test on real recorded voice notes (Whisper on code-switched Urdu+English speech — see below) and a live Meta test-number session. Full spec: [docs/SPEC.md](docs/SPEC.md).
+
+## Run it
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+# optional, for real voice notes in/out:
+.venv/bin/pip install -r requirements-audio.txt
+
+# secrets — environment only, never in code:
+export WHATSAPP_TOKEN=... PHONE_NUMBER_ID=... APP_SECRET=...
+export VERIFY_TOKEN=... OWNER_WHATSAPP_ID=923...
+
+.venv/bin/python app.py        # serves on $PORT (default 5000)
+```
+
+## Run the tests
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The suite covers the intent engine, the booking dialogue (including phone validation, session expiry, cancellation, Urdu mirroring), and the webhook end-to-end — full text and voice bookings, bad signatures, and transcription/TTS failure handling.
 
 ## Roadmap
 

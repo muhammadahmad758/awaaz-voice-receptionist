@@ -1,5 +1,8 @@
+# Core server dependencies — enough to run app.py and all tests.
 flask
 gunicorn
-# Phase 1 audio pipeline (install when working on transcription/TTS):
-# faster-whisper
-# edge-tts
+
+# Optional Phase 1 audio dependencies (voice notes in/out) live in
+# requirements-audio.txt — install them only on machines that will
+# actually transcribe or speak:
+#   pip install -r requirements-audio.txt
