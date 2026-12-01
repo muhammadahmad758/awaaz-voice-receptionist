@@ -55,6 +55,8 @@ python scripts/transcribe_test.py path/to/voice_notes/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+**Proprietary — all rights reserved.** © 2026 Muhammad Ahmad Farooq.
+
+This code is published for evaluation only. It may not be used, copied, modified, distributed, or commercialized without prior written permission — see [LICENSE](LICENSE).
 
 Built by [Muhammad Ahmad Farooq](https://github.com/muhammadahmad758) — BS Artificial Intelligence student, Islamabad, Pakistan.
