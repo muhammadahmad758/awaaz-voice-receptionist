@@ -1,0 +1,5 @@
+flask
+gunicorn
+# Phase 1 audio pipeline (install when working on transcription/TTS):
+# faster-whisper
+# edge-tts
