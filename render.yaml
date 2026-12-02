@@ -1,0 +1,31 @@
+# Awaaz — Render deployment (free tier, $0).
+#
+# Why this file exists: requirements.txt alone installs only Flask +
+# gunicorn, so a plain Render deploy would run TEXT-ONLY — voice notes
+# would hit the polite "please type instead" fallback, because
+# faster-whisper / edge-tts live in requirements-audio.txt. This
+# blueprint installs both files so the live deployment can actually
+# transcribe and speak.
+#
+# First-voice-note warning: the Whisper 'small' model (~466 MB) is
+# downloaded lazily on the first voice note, and Render's free
+# filesystem is ephemeral — it is lost on every spin-down / restart.
+# So the first voice note after a wake can take minutes while the
+# model re-downloads. That is a free-tier limit, not a bug; wake the
+# service (open its URL) a few minutes before a demo, then send the
+# first voice note and wait.
+#
+# Env vars to set in the Render dashboard (never in this file):
+#   WHATSAPP_TOKEN, PHONE_NUMBER_ID, VERIFY_TOKEN, APP_SECRET,
+#   OWNER_WHATSAPP_ID (owner's number, international format, no '+')
+# Business details (name, services, prices, hours, slots) come from
+# business.json in the repo — Demo Salon until Boss swaps in BGK's.
+
+services:
+  - type: web
+    name: awaaz-voice-receptionist
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt -r requirements-audio.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /

@@ -201,6 +201,10 @@ def _process_message(message: dict) -> None:
         if not text:
             WA.send_text(customer_id, TRANSCRIBE_FALLBACK)
             return
+        # Log the transcript (masked number) so a transcription test
+        # can be scored from the Render logs: without this line the
+        # only evidence of what Whisper heard is the reply text.
+        log.info("Transcript from %s: %s", mask(customer_id), text)
         handle_customer_message(customer_id, text, via_voice=True)
         return
     text = _message_text(message)
